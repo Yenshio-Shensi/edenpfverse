@@ -141,6 +141,31 @@
       color: var(--gold);
     }
 
+
+    /* ── Reference-card carousel (Bors) ── */
+    .ref-cards { border-top: 1px solid var(--border); padding: 1.5rem 2rem 2rem; }
+    .ref-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .ref-title { font-family: var(--font-head); font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .ref-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .ref-tab { font-family: var(--font-head); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); background: transparent; border: 1px solid var(--border); padding: 0.55rem 0.9rem; cursor: pointer; }
+    .ref-tab:hover { border-color: var(--gold-dark); color: var(--gold-light); }
+    .ref-tab[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: var(--black); }
+    .ref-ctrl { display: flex; align-items: center; gap: 0.6rem; color: var(--text-muted); font-size: 0.8rem; }
+    .ref-arrow { width: 36px; height: 36px; border: 1px solid var(--border); background: var(--dark-gray); color: var(--text-main); cursor: pointer; font-size: 1rem; }
+    .ref-arrow:hover { border-color: var(--gold); color: var(--gold); }
+    .ref-tab:focus-visible, .ref-arrow:focus-visible, .ref-zoom:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .ref-rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .ref-rail::-webkit-scrollbar { display: none; }
+    .ref-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; display: grid; gap: 0.6rem; }
+    .ref-zoom { display: block; padding: 0; border: 1px solid var(--border); background: var(--dark-gray); cursor: zoom-in; }
+    .ref-zoom img { display: block; width: 100%; height: auto; }
+    .ref-cap { font-size: 0.85rem; color: var(--text-muted); }
+    .ref-cap b { font-family: var(--font-head); font-weight: 600; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-right: 0.6rem; }
+    .ref-dialog { border: 0; padding: 0; background: transparent; width: 100%; height: 100%; max-width: 100vw; max-height: 100vh; }
+    .ref-dialog::backdrop { background: rgba(0,0,0,0.9); }
+    .ref-lb { width: 100%; height: 100%; display: grid; place-items: center; overflow: auto; padding: 1rem; cursor: zoom-out; }
+    .ref-lb img { max-width: min(100%, 1600px); height: auto; }
+    @media (max-width: 700px) { .ref-cards { padding: 1.25rem 1rem 1.5rem; } }
     @media (max-width: 700px) {
       .char-full-inner { grid-template-columns: 1fr; }
       .char-full-portrait { min-height: 200px; }
@@ -377,6 +402,22 @@
             </div>
           </div>
         </div>
+        <div class="ref-cards" data-carousel>
+          <div class="ref-head">
+            <div class="ref-title">Reference Cards</div>
+            <div class="ref-tabs" role="tablist" aria-label="Bors Adamsen looks">
+              <button class="ref-tab" role="tab" aria-selected="true" type="button">Corporate</button>
+              <button class="ref-tab" role="tab" aria-selected="false" type="button">Civilian</button>
+              <button class="ref-tab" role="tab" aria-selected="false" type="button">Tactical</button>
+            </div>
+            <div class="ref-ctrl"><button class="ref-arrow" data-dir="-1" type="button" aria-label="Previous card">&larr;</button><span class="ref-count">1 / 3</span><button class="ref-arrow" data-dir="1" type="button" aria-label="Next card">&rarr;</button></div>
+          </div>
+          <div class="ref-rail" tabindex="0">
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the corporate card full size"><img src="images/bors-card-corporate.jpg" width="1600" height="893" alt="Bors Adamsen character reference sheet, corporate look: close-up, half-body, turnarounds, five expressions and three dynamic poses. A very large man in a black suit with a gold phoenix lapel pin, blond top braid, braided beard and blue eyes." /></button><figcaption class="ref-cap"><b>Corporate</b>Black suit and shirt, small gold phoenix lapel pin, wristwatch.</figcaption></figure>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the civilian card full size"><img src="images/bors-card-civilian.jpg" width="1600" height="893" loading="lazy" alt="Bors Adamsen character reference sheet, civilian look: close-up, half-body, turnarounds, five expressions and three dynamic poses. A very large man in a long dark fur coat over a black tank, blond top braid, braided beard and blue eyes." /></button><figcaption class="ref-cap"><b>Civilian</b>Long dark fur coat over a black tank, dark trousers, lace-up boots.</figcaption></figure>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the tactical card full size"><img src="images/bors-card-tactical.jpg" width="1600" height="893" loading="lazy" alt="Bors Adamsen character reference sheet, tactical look: close-up, half-body, turnarounds, five expressions and three dynamic poses. A very large man in black tactical armor with a plate carrier and a double-headed runed axe across his back, blond top braid and braided beard." /></button><figcaption class="ref-cap"><b>Tactical</b>Black tactical armor under a plate carrier, runed axe across the back.</figcaption></figure>
+          </div>
+        </div>
       </div>
 
       <!-- SUPPORTING label -->
@@ -549,6 +590,24 @@
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+  <dialog class="ref-dialog" id="refDialog"><div class="ref-lb"><img id="refBig" alt="" /></div></dialog>
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(function (root) {
+      var rail = root.querySelector('.ref-rail'), slides = Array.prototype.slice.call(rail.children),
+          tabs = Array.prototype.slice.call(root.querySelectorAll('.ref-tab')), count = root.querySelector('.ref-count'), cur = 0;
+      function gap() { return parseFloat(getComputedStyle(rail).columnGap) || 16; }
+      function set(i) { cur = i; tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); }); count.textContent = (i + 1) + ' / ' + slides.length; }
+      function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); rail.scrollTo({ left: i * (slides[0].offsetWidth + gap()), behavior: 'smooth' }); set(i); }
+      tabs.forEach(function (t, j) { t.addEventListener('click', function () { go(j); }); });
+      root.querySelectorAll('.ref-arrow').forEach(function (b) { b.addEventListener('click', function () { go(cur + parseInt(b.dataset.dir, 10)); }); });
+      rail.addEventListener('scroll', function () { var i = Math.round(rail.scrollLeft / (slides[0].offsetWidth + gap())); if (i !== cur && i >= 0 && i < slides.length) set(i); }, { passive: true });
+      rail.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } });
+      var dlg = document.getElementById('refDialog'), big = document.getElementById('refBig');
+      slides.forEach(function (s) { s.querySelector('.ref-zoom').addEventListener('click', function () { var im = s.querySelector('img'); big.src = im.src; big.alt = im.alt; if (dlg.showModal) dlg.showModal(); }); });
+      dlg.addEventListener('click', function () { dlg.close(); });
+    });
   </script>
 </body>
 </html>
