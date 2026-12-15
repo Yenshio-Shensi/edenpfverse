@@ -156,6 +156,7 @@
     .ref-tab:focus-visible, .ref-arrow:focus-visible, .ref-zoom:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .ref-rail { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .ref-rail::-webkit-scrollbar { display: none; }
+    .ref-rail[hidden] { display: none; }
     .ref-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; display: grid; gap: 0.6rem; }
     .ref-zoom { display: block; padding: 0; border: 1px solid var(--border); background: var(--dark-gray); cursor: zoom-in; }
     .ref-zoom img { display: block; width: 100%; height: auto; }
@@ -244,6 +245,38 @@
               <span class="tag">Telepathic Bond</span>
               <span class="tag tag-red">200-Year Separation</span>
             </div>
+          </div>
+        </div>
+        <div class="ref-cards" data-groups>
+          <div class="ref-head">
+            <div class="ref-title">Reference Cards</div>
+            <div class="ref-tabs" role="tablist" aria-label="Eva Eden looks">
+              <button class="ref-tab" role="tab" aria-selected="true" type="button">Corporate</button>
+              <button class="ref-tab" role="tab" aria-selected="false" type="button">Civilian</button>
+              <button class="ref-tab" role="tab" aria-selected="false" type="button">Dinner</button>
+              <button class="ref-tab" role="tab" aria-selected="false" type="button">Tactical</button>
+              <button class="ref-tab" role="tab" aria-selected="false" type="button">DJ</button>
+            </div>
+            <div class="ref-ctrl"><button class="ref-arrow" data-dir="-1" type="button" aria-label="Previous card">&larr;</button><span class="ref-count">1 / 1</span><button class="ref-arrow" data-dir="1" type="button" aria-label="Next card">&rarr;</button></div>
+          </div>
+          <div class="ref-rail" data-group="0" tabindex="0">
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the green velvet blazer card full size"><img src="images/eva-card-corporate-velvet-blazer.jpg" width="1600" height="900" alt="Eva Eden character reference sheet, corporate look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a dark green velvet blazer with gold buttons, black trousers and heels, and a wheel pendant." /></button><figcaption class="ref-cap"><b>Green velvet blazer</b>Dark green velvet blazer with gold buttons over a black top, black trousers and heels.</figcaption></figure>
+          </div>
+          <div class="ref-rail" data-group="1" tabindex="0" hidden>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the burgundy turtleneck card full size"><img src="images/eva-card-civilian-burgundy-turtleneck.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, civilian look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a burgundy turtleneck mini dress and black Chelsea boots." /></button><figcaption class="ref-cap"><b>Burgundy turtleneck</b>Burgundy turtleneck mini dress with black Chelsea boots.</figcaption></figure>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the cream turtleneck, over-the-knee boots card full size"><img src="images/eva-card-civilian-cream-over-knee.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, civilian look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a cream turtleneck dress and black over-the-knee boots." /></button><figcaption class="ref-cap"><b>Cream turtleneck, over-the-knee boots</b>Cream turtleneck dress with black over-the-knee boots.</figcaption></figure>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the cream turtleneck, ankle boots card full size"><img src="images/eva-card-civilian-cream-ankle.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, civilian look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a cream turtleneck with brown ankle boots." /></button><figcaption class="ref-cap"><b>Cream turtleneck, ankle boots</b>Cream turtleneck with brown ankle boots and a wheel pendant.</figcaption></figure>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the cream turtleneck, chelsea boots card full size"><img src="images/eva-card-civilian-cream-chelsea.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, civilian look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a cream turtleneck with dark Chelsea boots." /></button><figcaption class="ref-cap"><b>Cream turtleneck, Chelsea boots</b>Cream turtleneck with dark Chelsea boots.</figcaption></figure>
+          </div>
+          <div class="ref-rail" data-group="2" tabindex="0" hidden>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the navy dinner dress card full size"><img src="images/eva-card-dinner-navy.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, dinner look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a navy satin mini dress with strappy heels." /></button><figcaption class="ref-cap"><b>Navy dinner dress</b>Navy satin mini dress with strappy heels and a wheel pendant.</figcaption></figure>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the philanthropy gown card full size"><img src="images/eva-card-dinner-emerald-gown.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, dinner look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a floor-length emerald silk gown with a low open back." /></button><figcaption class="ref-cap"><b>Philanthropy gown</b>Floor-length emerald silk gown with a low open back.</figcaption></figure>
+          </div>
+          <div class="ref-rail" data-group="3" tabindex="0" hidden>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the leather jacket card full size"><img src="images/eva-card-tactical-leather.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, tactical look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a leather jacket over a compression tank, cargo trousers and boots." /></button><figcaption class="ref-cap"><b>Leather jacket</b>Leather jacket over a compression tank, cargo trousers and boots.</figcaption></figure>
+          </div>
+          <div class="ref-rail" data-group="4" tabindex="0" hidden>
+            <figure class="ref-slide"><button class="ref-zoom" type="button" aria-label="Open the dj evangeline card full size"><img src="images/eva-card-dj-evangeline.jpg" width="1600" height="900" loading="lazy" alt="Eva Eden character reference sheet, dj look: close-up, half-body, turnarounds, expressions and poses. A petite woman in a silver glitter dress with a wavy ponytail and gold bangles." /></button><figcaption class="ref-cap"><b>DJ Evangeline</b>Silver glitter dress, wavy ponytail, gold bangles.</figcaption></figure>
           </div>
         </div>
       </div>
@@ -607,6 +640,26 @@
       var dlg = document.getElementById('refDialog'), big = document.getElementById('refBig');
       slides.forEach(function (s) { s.querySelector('.ref-zoom').addEventListener('click', function () { var im = s.querySelector('img'); big.src = im.src; big.alt = im.alt; if (dlg.showModal) dlg.showModal(); }); });
       dlg.addEventListener('click', function () { dlg.close(); });
+    });
+  </script>
+
+  <script>
+    document.querySelectorAll('[data-groups]').forEach(function (root) {
+      var rails = Array.prototype.slice.call(root.querySelectorAll('.ref-rail')), tabs = Array.prototype.slice.call(root.querySelectorAll('.ref-tab')),
+          count = root.querySelector('.ref-count'), g = 0, cur = 0;
+      function slides() { return Array.prototype.slice.call(rails[g].children); }
+      function gap() { return parseFloat(getComputedStyle(rails[g]).columnGap) || 16; }
+      function set(i) { cur = i; count.textContent = (i + 1) + ' / ' + slides().length; }
+      function go(i) { var s = slides(); i = Math.max(0, Math.min(s.length - 1, i)); rails[g].scrollTo({ left: i * (s[0].offsetWidth + gap()), behavior: 'smooth' }); set(i); }
+      function group(k) { g = k; rails.forEach(function (r, j) { r.hidden = j !== k; }); tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === k ? 'true' : 'false'); }); rails[k].scrollLeft = 0; set(0); }
+      tabs.forEach(function (t, j) { t.addEventListener('click', function () { group(j); }); });
+      root.querySelectorAll('.ref-arrow').forEach(function (b) { b.addEventListener('click', function () { go(cur + parseInt(b.dataset.dir, 10)); }); });
+      rails.forEach(function (r, j) {
+        r.addEventListener('scroll', function () { if (j !== g) return; var s = slides(), i = Math.round(r.scrollLeft / (s[0].offsetWidth + gap())); if (i !== cur && i >= 0 && i < s.length) set(i); }, { passive: true });
+        r.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } });
+      });
+      var dlg = document.getElementById('refDialog'), big = document.getElementById('refBig');
+      root.querySelectorAll('.ref-zoom').forEach(function (z) { z.addEventListener('click', function () { var im = z.querySelector('img'); big.src = im.src; big.alt = im.alt; if (dlg.showModal) dlg.showModal(); }); });
     });
   </script>
 </body>
